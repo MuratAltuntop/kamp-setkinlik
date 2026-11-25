@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:3000/events/6afd9449c856f79cba51e391
+method: GET
+order: 3000

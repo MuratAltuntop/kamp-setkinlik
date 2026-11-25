@@ -1,0 +1,4 @@
+$kind: collection
+description: "3 Tek etkinlik: eventId degiskenine GET /events listesinden bir _id yapistirin."
+variables:
+  eventId: GET /events listesinden bir _id yapistir
