@@ -1,11 +1,22 @@
-import mongoose from "mongoose";
+﻿import mongoose from "mongoose";
 import { Event } from "../models/event-model.js";
 import { todayStart } from "../utils/date.js";
 
-const KORUNAN_ALANLAR = ["_id", "createdAt", "updatedAt", "__v"];
+const KORUNAN_ALANLAR = ["_id", "owner", "createdAt", "updatedAt", "__v"];
 
 function notFound(res) {
   return res.status(404).json({ error: { message: "Event not found" } });
+}
+
+function forbidden(res) {
+  return res
+    .status(403)
+    .json({ error: { message: "You are not the owner of this event" } });
+}
+
+// owner ObjectId, req.user.id metin: aynı türe çevirip karşılaştır
+function isOwner(event, req) {
+  return event.owner.toString() === String(req.user.id);
 }
 
 function isClientError(err) {
@@ -69,6 +80,7 @@ export async function createEvent(req, res, next) {
       time,
       location,
       description,
+      owner: req.user.id, // body'den değil, token'dan
     });
     res.status(201).json(created);
   } catch (err) {
@@ -83,6 +95,9 @@ export async function createEvent(req, res, next) {
 export async function updateEvent(req, res, next) {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return notFound(res);
+    const existing = await Event.findById(req.params.id);
+    if (!existing) return notFound(res);
+    if (!isOwner(existing, req)) return forbidden(res);
     const body = req.body ?? {};
     if (Object.keys(body).length === 0) {
       return res.status(400).json({ error: { message: "Body is empty" } });
@@ -111,8 +126,10 @@ export async function updateEvent(req, res, next) {
 export async function deleteEvent(req, res, next) {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) return notFound(res);
-    const event = await Event.findByIdAndDelete(req.params.id);
-    if (!event) return notFound(res); // ikinci silme de buraya
+    const existing = await Event.findById(req.params.id);
+    if (!existing) return notFound(res); // ikinci silme de buraya
+    if (!isOwner(existing, req)) return forbidden(res);
+    await existing.deleteOne();
     res.status(204).end();
   } catch (err) {
     next(err);

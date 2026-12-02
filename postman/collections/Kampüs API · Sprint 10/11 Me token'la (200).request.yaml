@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/me"
+method: GET
+headers:
+  Authorization: Bearer {{tokenA}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", () => pm.response.to.have.status(200));
+      pm.test("passwordHash yok", () => pm.expect(pm.response.text()).to.not.include("passwordHash"));
+      pm.test("Token sahibi A", () => pm.expect(pm.response.json()._id).to.eql(pm.collectionVariables.get("userAId")));
+    language: text/javascript
+order: 11000

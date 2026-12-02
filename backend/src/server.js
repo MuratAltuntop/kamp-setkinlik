@@ -1,6 +1,11 @@
-import "dotenv/config";
+﻿import "dotenv/config";
 import app from "./app.js";
 import { connectDatabase } from "./config/database.js";
+
+if (!process.env.JWT_SECRET || !process.env.JWT_EXPIRES_IN) {
+  console.error("JWT_SECRET ve JWT_EXPIRES_IN .env içinde tanımlı olmalı");
+  process.exit(1);
+}
 
 const PORT = process.env.PORT || 3000;
 

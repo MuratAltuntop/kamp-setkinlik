@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Burak",
+      "email": "{{emailB}}",
+      "password": "gizli123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 201", () => pm.response.to.have.status(201));
+      pm.test("passwordHash yok", () => pm.expect(pm.response.text()).to.not.include("passwordHash"));
+    language: text/javascript
+order: 6000

@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Ayşe",
+      "email": "{{emailA}}",
+      "password": "gizli123"
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      const s = Date.now();
+      pm.collectionVariables.set("emailA", "a" + s + "@test.com");
+      pm.collectionVariables.set("emailB", "b" + s + "@test.com");
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Status 201", () => pm.response.to.have.status(201));
+      pm.test("passwordHash yok", () => pm.expect(pm.response.text()).to.not.include("passwordHash"));
+      pm.test("_id, name, email var", () => { const j = pm.response.json(); pm.expect(j).to.have.property("_id"); pm.expect(j.name).to.eql("Ayşe"); pm.expect(j.email).to.eql(pm.collectionVariables.get("emailA")); });
+    language: text/javascript
+order: 2000

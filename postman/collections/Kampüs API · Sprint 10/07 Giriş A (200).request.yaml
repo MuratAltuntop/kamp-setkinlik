@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "{{emailA}}",
+      "password": "gizli123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", () => pm.response.to.have.status(200));
+      pm.test("passwordHash yok", () => pm.expect(pm.response.text()).to.not.include("passwordHash"));
+      pm.test("token ve user var", () => { const j = pm.response.json(); pm.expect(j.token).to.be.a("string"); pm.expect(j.user).to.have.property("_id"); pm.expect(j).to.not.have.property("accessToken"); });
+      const j = pm.response.json(); pm.collectionVariables.set("tokenA", j.token); pm.collectionVariables.set("userAId", j.user._id);
+    language: text/javascript
+order: 7000

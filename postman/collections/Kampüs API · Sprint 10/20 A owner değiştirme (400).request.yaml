@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{baseUrl}}/events/{{eventId}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tokenA}}
+body:
+  type: text
+  content: |-
+    {
+      "owner": "{{userBId}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 400", () => pm.response.to.have.status(400));
+      pm.test("Hata biçimi { error: { message } }", () => { const j = pm.response.json(); pm.expect(j.error.message).to.be.a("string"); });
+    language: text/javascript
+order: 20000

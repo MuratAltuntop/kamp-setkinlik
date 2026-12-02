@@ -1,0 +1,27 @@
+$kind: http-request
+url: "{{baseUrl}}/events"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tokenA}}
+body:
+  type: text
+  content: |-
+    {
+      "title": "Sprint 10 Etkinliği",
+      "category": "Seminer",
+      "date": "20-12-2026",
+      "time": "12:00",
+      "location": "A Blok",
+      "capacity": 40,
+      "description": "Sahiplik testi",
+      "owner": "{{userBId}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 201", () => pm.response.to.have.status(201));
+      const j = pm.response.json(); pm.collectionVariables.set("eventId", j._id);
+      pm.test("owner token'dan (A), body'dekini yok say", () => { const j = pm.response.json(); pm.expect(j.owner).to.eql(pm.collectionVariables.get("userAId")); pm.expect(j.owner).to.not.eql(pm.collectionVariables.get("userBId")); });
+    language: text/javascript
+order: 16000

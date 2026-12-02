@@ -1,0 +1,12 @@
+$kind: collection
+description: Kayıt, giriş, JWT ve sahiplik. Önce npm run seed, npm run dev. Sonra Run collection. E-postalar her çalıştırmada rastgele üretilir, istediğin kadar tekrar çalıştırabilirsin.
+variables:
+  baseUrl: http://localhost:3000
+  emailA: ""
+  emailB: ""
+  tokenA: ""
+  tokenB: ""
+  userAId: ""
+  userBId: ""
+  eventId: ""
+  wrongPwMsg: ""

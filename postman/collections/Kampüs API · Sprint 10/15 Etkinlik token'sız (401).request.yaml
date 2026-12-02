@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/events"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "title": "Sprint 10 Etkinliği",
+      "category": "Seminer",
+      "date": "20-12-2026",
+      "time": "12:00",
+      "location": "A Blok",
+      "capacity": 40,
+      "description": "Sahiplik testi"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 401", () => pm.response.to.have.status(401));
+      pm.test("Hata biçimi { error: { message } }", () => { const j = pm.response.json(); pm.expect(j.error.message).to.be.a("string"); });
+    language: text/javascript
+order: 15000

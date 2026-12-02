@@ -1,0 +1,14 @@
+# Use this workspace to collaborate
+workspace:
+  id: 4fb21a21-94f7-4345-8784-7929c71f0cdd
+
+localResources:
+  collections:
+    - ../backend/requests/Kampüs API
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../postman/collections/Kampüs API · Sprint 9: f9f06ca2-3449-46f8-afa1-f4f632e8dea6
+    ../postman/collections/Kampüs API · Sprint 10: 433ec895-5153-4814-ae65-a231c062d891
